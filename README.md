@@ -51,25 +51,11 @@
 <summary><kbd>🔧 Step‑by‑Step Installation</kbd></summary>
 
 ```bash
-# 1. Clone the repository (or download ZIP)
 git clone https://github.com/your-username/heart-swift-security-bot.git
 cd heart-swift-security-bot
-
-# 2. Install dependencies
 npm install
-
-# 3. Rename .env.example to .env and fill in your credentials
-# Windows:
 ren .env.example .env
-# Mac / Linux:
-mv .env.example .env
-
-# 4. Edit .env with your bot token, application ID, and a random secret
-DISCORD_BOT_TOKEN=your_bot_token_here
-DISCORD_APPLICATION_ID=your_application_id_here
-SESSION_SECRET=any_random_string_here
-
-# 5. Start the bot
+nano .env
 npm start
 ```
 
@@ -90,18 +76,14 @@ npm start
 <summary><kbd>📱 Termux (Android) Setup</kbd></summary>
 
 ```bash
-# Update and install requirements
 pkg update && pkg upgrade -y
 pkg install nodejs git -y
-
-# Clone and run
 git clone https://github.com/your-username/heart-swift-security-bot.git
 cd heart-swift-security-bot
 npm install
-# Edit .env with your tokens (use nano .env)
+nano .env
 npm start
 ```
-
 </details>
 
 <hr>
@@ -113,99 +95,93 @@ npm start
 <details>
 <summary><kbd>🛠️ Moderation</kbd></summary>
 
-Command Usage Description
-warn $warn @user [reason] Issue a warning
-mute $mute @user <duration> [reason] Timeout a member (e.g. 1h, 30m)
-unmute $unmute @user Remove timeout
-kick $kick @user [reason] Kick a member
-ban $ban @user [reason] Permanently ban a member
-softban $softban @user [reason] Ban + immediate unban to clear messages
-tempban $tempban @user <duration> [reason] Temporarily ban
-unban $unban <userID> Unban by ID
-purge $purge <amount> Bulk‑delete 1–1000 messages
-slowmode $slowmode [#channel] <seconds> Set channel slowmode (0 to disable)
-block $block @user [reason] Block user from current channel
-unblock $unblock @user Remove channel block
-rolegive $rolegive @user @role Assign a role
-roleremove $roleremove @user @role Remove a role
-temprole $temprole @user @role <duration> Temporary role assignment
-setquarantine $setquarantine @role Set the quarantine role
-quarantine $quarantine @user [reason] Strip roles and assign quarantine role
-unquarantine $unquarantine @user Restore previous roles
+- **warn** – `$warn @user [reason]` – Issue a warning
+- **mute** – `$mute @user <duration> [reason]` – Timeout a member (e.g. `1h`, `30m`)
+- **unmute** – `$unmute @user` – Remove timeout
+- **kick** – `$kick @user [reason]` – Kick a member
+- **ban** – `$ban @user [reason]` – Permanently ban a member
+- **softban** – `$softban @user [reason]` – Ban + immediate unban to clear messages
+- **tempban** – `$tempban @user <duration> [reason]` – Temporarily ban
+- **unban** – `$unban <userID>` – Unban by ID
+- **purge** – `$purge <amount>` – Bulk‑delete 1–1000 messages
+- **slowmode** – `$slowmode [#channel] <seconds>` – Set channel slowmode (0 to disable)
+- **block** – `$block @user [reason]` – Block user from current channel
+- **unblock** – `$unblock @user` – Remove channel block
+- **rolegive** – `$rolegive @user @role` – Assign a role
+- **roleremove** – `$roleremove @user @role` – Remove a role
+- **temprole** – `$temprole @user @role <duration>` – Temporary role assignment
+- **setquarantine** – `$setquarantine @role` – Set the quarantine role
+- **quarantine** – `$quarantine @user [reason]` – Strip roles and assign quarantine role
+- **unquarantine** – `$unquarantine @user` – Restore previous roles
 
 </details>
 
 <details>
 <summary><kbd>🔒 Security & Auto‑Mod</kbd></summary>
 
-Command Usage Description
-lockdown $lockdown [#channel] [reason] Deny Send Messages for @everyone
-unlock $unlock [#channel] Revert channel lock
-raid $raid Toggle anti‑raid mode (auto‑enabled on join spike)
-setlog $setlog #channel Set a channel for moderation logs
-setupautomod $setupautomod Register Discord’s AutoMod rules for keywords & mention spam
-filter add $filter add <word> Add a word to the text filter (multi‑word comma separated)
-filter remove $filter remove <word> Remove a word or all
-filter list $filter list View all custom filtered words
-unblind $unblind @user [#channel] Remove channel‑specific deny overwrites
+- **lockdown** – `$lockdown [#channel] [reason]` – Deny Send Messages for @everyone
+- **unlock** – `$unlock [#channel]` – Revert channel lock
+- **raid** – `$raid` – Toggle anti‑raid mode (auto‑enabled on join spike)
+- **setlog** – `$setlog #channel` – Set a channel for moderation logs
+- **setupautomod** – `$setupautomod` – Register Discord’s AutoMod rules for keywords & mention spam
+- **filter add** – `$filter add <word>` – Add a word to the text filter (multi‑word comma separated)
+- **filter remove** – `$filter remove <word>` – Remove a word or `all`
+- **filter list** – `$filter list` – View all custom filtered words
+- **unblind** – `$unblind @user [#channel]` – Remove channel‑specific deny overwrites
 
 </details>
 
 <details>
 <summary><kbd>⚔️ Anti‑Nuke</kbd></summary>
 
-Command Usage Description
-antinuke enable $antinuke enable Turn on auto‑quarantine for mass destructive actions
-antinuke disable $antinuke disable Turn off anti‑nuke
-antinuke $antinuke Show current status
+- **antinuke enable** – `$antinuke enable` – Turn on auto‑quarantine for mass destructive actions
+- **antinuke disable** – `$antinuke disable` – Turn off anti‑nuke
+- **antinuke** – `$antinuke` – Show current status
 
-Protected actions (thresholds in 10s window):
+**Protected actions (thresholds in 10s window):**
 
-· 2+ channel deletes → quarantine
-· 2+ role deletes → quarantine
-· 2+ bans → quarantine
-· 3+ kicks → quarantine
-· 3+ webhook creates → quarantine
-· Dangerous role assignment → instant quarantine of giver & receiver
+- 2+ channel deletes → quarantine
+- 2+ role deletes → quarantine
+- 2+ bans → quarantine
+- 3+ kicks → quarantine
+- 3+ webhook creates → quarantine
+- Dangerous role assignment → instant quarantine of giver & receiver
 
 </details>
 
 <details>
 <summary><kbd>👑 Whitelist</kbd></summary>
 
-Command Usage Description
-wl $wl @user Open interactive whitelist panel for a user (admin only)
-whitelist list $whitelist list View all whitelisted users by category
+- **wl** – `$wl @user` – Open interactive whitelist panel for a user (admin only)
+- **whitelist list** – `$whitelist list` – View all whitelisted users by category
 
-Whitelist categories: Spam, Ping, Advertising, Everyone Ping, Vanity, Anti‑Nuke, NSFW, Role Give.
+**Whitelist categories:** Spam, Ping, Advertising, Everyone Ping, Vanity, Anti‑Nuke, NSFW, Role Give.
 
 </details>
 
 <details>
 <summary><kbd>🌐 Vanity Protection</kbd></summary>
 
-Command Usage Description
-vp enable $vp enable Enable vanity URL monitoring & auto‑restore
-vp disable $vp disable Disable monitoring
+- **vp enable** – `$vp enable` – Enable vanity URL monitoring & auto‑restore
+- **vp disable** – `$vp disable` – Disable monitoring
 
 </details>
 
 <details>
 <summary><kbd>🕵️ Snipe, AFK & Utilities</kbd></summary>
 
-Command Usage Description
-snipe $snipe See the last deleted message (with navigation)
-editsnipe $editsnipe See the last edited message
-afk $afk [reason] Set AFK status; clears on your next message
-avatar $avatar [@user] Show user’s avatar
-banner $banner [@user] Show user’s profile banner
-serverinfo $serverinfo Detailed server statistics
-servericon $servericon Server icon in full resolution
-status $status [@user] Online status & activities
-ping $ping Bot latency
-info $info Bot version, uptime, stats
-setprefix $setprefix <new_prefix> Change prefix for the server
-help $help [category] Interactive help menu
+- **snipe** – `$snipe` – See the last deleted message (with navigation)
+- **editsnipe** – `$editsnipe` – See the last edited message
+- **afk** – `$afk [reason]` – Set AFK status; clears on your next message
+- **avatar** – `$avatar [@user]` – Show user’s avatar
+- **banner** – `$banner [@user]` – Show user’s profile banner
+- **serverinfo** – `$serverinfo` – Detailed server statistics
+- **servericon** – `$servericon` – Server icon in full resolution
+- **status** – `$status [@user]` – Online status & activities
+- **ping** – `$ping` – Bot latency
+- **info** – `$info` – Bot version, uptime, stats
+- **setprefix** – `$setprefix <new_prefix>` – Change prefix for the server
+- **help** – `$help [category]` – Interactive help menu
 
 </details>
 
@@ -217,15 +193,15 @@ help $help [category] Interactive help menu
 
 <h2 align="center">🛠️ How It Works</h2>
 
-· Spam Detection: 5 messages in 5 seconds → 5‑min timeout
-· Raid Mode: 10+ joins in 30 seconds → automatically locks the server
-· Invite & Link Filter: Blocks unauthorized Discord invites and external links (5 violations → timeout)
-· Mass Mention: 5+ pings in a message → blocked
-· Caps Filter: ≥70% CAPS and ≥10 characters → message deleted
-· @everyone Block: Prevents mass pings by non‑whitelisted users
-· NSFW Shield: Uses Discord’s native explicit media flag; 3 strikes → softban
-· Dangerous Role Assignment: Any admin/mod role given without permission → giver & receiver quarantined
-· AutoMod Integration: One command enables keyword filter and mention spam rule
+- **Spam Detection:** 5 messages in 5 seconds → 5‑min timeout
+- **Raid Mode:** 10+ joins in 30 seconds → automatically locks the server
+- **Invite & Link Filter:** Blocks unauthorized Discord invites and external links (5 violations → timeout)
+- **Mass Mention:** 5+ pings in a message → blocked
+- **Caps Filter:** ≥70% CAPS and ≥10 characters → message deleted
+- **@everyone Block:** Prevents mass pings by non‑whitelisted users
+- **NSFW Shield:** Uses Discord’s native explicit media flag; 3 strikes → softban
+- **Dangerous Role Assignment:** Any admin/mod role given without permission → giver & receiver quarantined
+- **AutoMod Integration:** One command enables keyword filter and mention spam rule
 
 <hr>
 
